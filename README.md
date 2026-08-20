@@ -1,80 +1,104 @@
-# AI-Based Supply Chain Demand Forecasting & Inventory Optimization System
+# Supply Chain Demand Forecasting & Inventory Optimization System 📦📈
 
-## Ready-to-run project
+An end-to-end **supply chain analytics system** that forecasts product demand, detects stockout and overstock risks, and generates data-driven inventory reorder recommendations — all wrapped in an interactive Streamlit dashboard.
 
-This ZIP contains the complete project structure, Python source code, database schema, Streamlit dashboard, training pipeline, a runnable sample dataset, and a script to download the selected Kaggle dataset.
+## ✨ Features
 
-### Selected Kaggle dataset
-**High-Dimensional Supply Chain Inventory Dataset**
-Handle: `ziya07/high-dimensional-supply-chain-inventory-dataset`
+- 📊 **Demand Forecasting** — Predicts future product demand using an XGBoost-based machine learning model
+- ⚠️ **Stockout & Overstock Risk Detection** — Flags inventory items at risk of running out or being overstocked based on forecasted demand vs. current stock levels
+- 🔁 **Reorder Recommendations** — Generates actionable inventory reorder suggestions to optimize stock levels
+- 🏭 **Supplier Analytics** — Analyzes supplier performance and reliability metrics
+- 📈 **Interactive Dashboard** — Streamlit-powered dashboard covering demand trends, inventory intelligence, supplier analytics, and key business KPIs
+- 🗄️ **SQL-Backed Data Layer** — Structured storage and querying of processed supply chain data
+- 📉 **Rich Visualizations** — Interactive charts and graphs built with Plotly for deeper data exploration
 
-Dataset page:
-https://www.kaggle.com/datasets/ziya07/high-dimensional-supply-chain-inventory-dataset
+## 🛠️ Tech Stack
 
-The public dataset contains daily SKU-level supply-chain information including demand, inventory, supplier lead times, reorder policies, promotions, stockout events, costs, prices, and forecast-related fields.
+- **Language:** Python
+- **Machine Learning:** XGBoost
+- **Data Processing:** Pandas
+- **Database:** SQL
+- **Visualization:** Plotly
+- **Dashboard/UI:** Streamlit
 
-## Quick start
+## 🚀 Getting Started
 
-```powershell
-python -m venv venv
-venv\Scripts\activate
+### Prerequisites
+- Python 3.8+
+
+### Installation
+
+```bash
+git clone https://github.com/Harshini-3005/supply-chain-forecasting.git
+cd supply-chain-forecasting
 pip install -r requirements.txt
-python run_project.py
 ```
 
-`run_project.py` will:
-1. Try to download the Kaggle dataset automatically.
-2. Keep the included sample CSV as a fallback if Kaggle is unavailable.
-3. Train the XGBoost demand forecasting model.
-4. Start the Streamlit dashboard.
+### Usage
 
-You can also run each step manually:
-
-```powershell
-python download_kaggle_dataset.py
-python train.py
-streamlit run app.py
+1. **Download and prepare the dataset:**
+```bash
+   python download_kaggle_dataset.py
+```
+2. **Train the forecasting model:**
+```bash
+   python train.py
+```
+3. **Run the full pipeline (optional, if applicable):**
+```bash
+   python run_project.py
+```
+4. **Launch the dashboard:**
+```bash
+   streamlit run app.py
 ```
 
-## Main features
-- Executive KPI dashboard
-- Historical demand analysis
-- XGBoost demand forecasting
-- Model MAE and RMSE evaluation
-- Inventory status classification
-- Safety stock calculation
-- Reorder point calculation
-- Recommended order quantity
-- Stockout and overstock risk detection
-- Supplier analytics
-- Product-level filtering
-- PostgreSQL database schema
-
-## Folder structure
-
-```text
-AI_SUPPLY_CHAIN_FORECASTING_COMPLETE/
-├── app.py
-├── run_project.py
-├── download_kaggle_dataset.py
-├── train.py
-├── requirements.txt
-├── README.md
+## 📂 Project Structure
+├── assets/ # Static assets for the dashboard
 ├── data/
-│   ├── raw/
-│   │   └── sample_supply_chain_data.csv
-│   └── processed/
-├── models/
+│ ├── raw/ # Raw dataset files
+│ └── processed/ # Cleaned & engineered data
+├── database/ # SQL schema and database files
+├── models/ # Trained model artifacts (demand_model.pkl)
+├── notebooks/ # Exploratory data analysis & modeling notebooks
+├── reports/ # Generated reports and outputs
 ├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── forecasting.py
-│   ├── inventory.py
-│   └── supplier_analytics.py
-├── database/
-│   └── schema.sql
-└── notebooks/
-    └── EDA_and_Modeling.ipynb
-```
+│ ├── data_loader.py # Dataset loading
+│ ├── preprocessing.py # Data cleaning & feature engineering
+│ ├── inventory.py # Inventory metrics calculation
+│ ├── supplier_analytics.py # Supplier performance analysis
+│ ├── forecasting.py # Model loading & demand prediction
+│ └── config.py # Project configuration
+├── app.py # Streamlit dashboard entry point
+├── train.py # Model training script
+├── run_project.py # Pipeline runner
+└── requirements.txt
+
+
+## 🎯 How It Works
+
+1. **Data Ingestion** — Load and clean raw supply chain data
+2. **Feature Engineering** — Process data to compute inventory metrics and supplier summaries
+3. **Demand Forecasting** — Predict future demand using a trained XGBoost model
+4. **Risk Analysis** — Identify stockout and overstock risks by comparing forecasted demand against current inventory
+5. **Recommendations** — Generate reorder suggestions to optimize inventory levels
+6. **Dashboard** — Visualize demand trends, inventory health, and supplier KPIs interactively via Streamlit
+
+## 🎯 Use Cases
+
+- Retail and e-commerce demand planning
+- Warehouse inventory optimization
+- Supplier performance monitoring
+- Business intelligence reporting for supply chain teams
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+---
+
+**Keywords:** supply chain analytics, demand forecasting python, xgboost forecasting model, inventory optimization system, streamlit dashboard, stockout prediction, supplier analytics, sql inventory management, plotly data visualization
