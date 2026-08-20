@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+models/*.pkl
+.streamlit/secrets.toml
+
+.ipynb_checkpoints/
+__pycache__/
+*.log
